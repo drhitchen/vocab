@@ -21194,6 +21194,21 @@
     "reviewReason": ""
   },
   {
+    "id": "paramour",
+    "word": "paramour",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A person who has a secret romantic or sexual relationship with someone, especially when one of them is married to someone else."
+    ],
+    "examples": [
+      "The novel reveals that the duke kept a paramour in a small house across the river, hidden from his wife and the court.",
+      "Gossip spread through the village when she was seen dining late with a paramour instead of her husband."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "parasympathetic-nervous-system",
     "word": "parasympathetic nervous system",
     "type": "phrase",
@@ -23138,6 +23153,21 @@
     ],
     "examples": [
       "The precocious five-year-old was already reading chapter books and solving complex math problems."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "predecessor",
+    "word": "predecessor",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A person who held a job or position before someone else took it over, or something that came earlier in a sequence or line of development."
+    ],
+    "examples": [
+      "The new manager reorganized the office far more boldly than her predecessor ever dared to.",
+      "This phone is faster and lighter than its predecessor, which was released only two years ago."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -27546,6 +27576,21 @@
     "reviewReason": ""
   },
   {
+    "id": "segue",
+    "word": "segue",
+    "type": "common",
+    "partOfSpeech": "v/n",
+    "definitions": [
+      "To move smoothly from one topic, song, or scene to the next without any pause or awkward break; also, such a smooth shift."
+    ],
+    "examples": [
+      "The host made a clever segue from the budget discussion to the upcoming holiday party.",
+      "The band let the final chord fade, then slid into the next song with an effortless segue."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "semantic",
     "word": "semantic",
     "type": "common",
@@ -29169,6 +29214,36 @@
     "reviewReason": ""
   },
   {
+    "id": "suburb",
+    "word": "suburb",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A residential area on the edge of a city, usually quieter than downtown and made up mostly of houses."
+    ],
+    "examples": [
+      "They moved out of the crowded city to a quiet suburb where the kids could play in a big yard.",
+      "Every morning she takes the train from her home in the suburb to her office downtown."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "suburban",
+    "word": "suburban",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Relating to a residential area on the outskirts of a city, usually with houses, yards, and a quieter pace than downtown."
+    ],
+    "examples": [
+      "They moved to a quiet street lined with lawns and driveways, trading city noise for a calmer, family-friendly life.",
+      "Her commute meant a long train ride from the leafy neighborhood where she grew up into the busy center of town."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "subversion",
     "word": "subversion",
     "type": "common",
@@ -29193,6 +29268,21 @@
     ],
     "examples": [
       "The spy attempted to subvert the government by leaking classified information to foreign powers."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "successor",
+    "word": "successor",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A person or thing that takes over a role, job, or position after another has left it or ended."
+    ],
+    "examples": [
+      "The retiring principal helped train her replacement, hoping the new leader would carry on her work.",
+      "This newer phone model is the direct successor to last year's popular release, with a faster chip and better camera."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
