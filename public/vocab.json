@@ -1260,6 +1260,21 @@
     "reviewReason": ""
   },
   {
+    "id": "allude",
+    "word": "allude",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "To mention something indirectly or briefly, hinting at it without naming it outright or discussing it in detail."
+    ],
+    "examples": [
+      "During the meeting, she hinted at problems with the budget, but she only alluded to them and never gave specifics.",
+      "The poet often alludes to ancient myths, expecting readers to catch the references on their own."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "aloof",
     "word": "aloof",
     "type": "common",
@@ -2570,6 +2585,21 @@
     ],
     "examples": [
       "The earthquake tore the ancient temple asunder, leaving only rubble."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "asymptotic",
+    "word": "asymptotic",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Describing a curve or value that gets closer and closer to a fixed line or limit without ever quite reaching it."
+    ],
+    "examples": [
+      "The runner's improvement became asymptotic, with each month of training shaving off only a tiny fraction of a second.",
+      "In the graph, the curve flattens out and follows an asymptotic path toward the horizontal axis."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -5831,6 +5861,21 @@
     ],
     "examples": [
       "The complaisant waiter anticipated every need and made the dining experience delightful."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "complicit",
+    "word": "complicit",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Involved with others in a wrongdoing or questionable act, either by taking part directly or by knowing about it and doing nothing to stop it."
+    ],
+    "examples": [
+      "The mayor was accused of being complicit in the scheme because he knew about the fraud and kept quiet.",
+      "By staying silent while his friends cheated, Marcus felt he was just as guilty as they were."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -12256,6 +12301,21 @@
     "reviewReason": ""
   },
   {
+    "id": "febrile",
+    "word": "febrile",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Having or showing signs of a raised body temperature, especially as a result of illness or infection."
+    ],
+    "examples": [
+      "The toddler was flushed and febrile, so her mother called the pediatrician right away.",
+      "After two days of chills and sweating, the patient was still febrile despite taking medication."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "feckless",
     "word": "feckless",
     "type": "common",
@@ -16826,6 +16886,37 @@
     "reviewReason": ""
   },
   {
+    "id": "jostle",
+    "word": "jostle",
+    "type": "common",
+    "partOfSpeech": "v/n",
+    "definitions": [
+      "To push, bump, or elbow against others roughly, especially in a crowd where people are crammed closely together."
+    ],
+    "examples": [
+      "Shoppers began to jostle each other at the door as the doors opened for the big sale.",
+      "I felt a sharp jostle from behind as the train lurched and the commuters swayed."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "joust",
+    "word": "joust",
+    "type": "common",
+    "partOfSpeech": "n/v",
+    "definitions": [
+      "To fight on horseback with lances, as medieval knights did, trying to knock the opponent off their horse in a formal contest.",
+      "To compete or argue energetically with someone, often in a playful or skillful back-and-forth exchange."
+    ],
+    "examples": [
+      "At the festival, two armored riders charged down the field to joust while the crowd cheered.",
+      "The two candidates continued to joust over tax policy, trading sharp remarks all evening."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "jovial",
     "word": "jovial",
     "type": "common",
@@ -17312,6 +17403,21 @@
     "reviewReason": ""
   },
   {
+    "id": "legislature",
+    "word": "legislature",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "An elected group of people with the official power to debate, write, change, and pass the laws of a country or state."
+    ],
+    "examples": [
+      "The state legislature voted late into the night before approving the new education budget.",
+      "Citizens wrote letters urging their legislature to protect the local forest from development."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "lenient",
     "word": "lenient",
     "type": "common",
@@ -17632,6 +17738,21 @@
     "examples": [
       "She was livid when she discovered her assistant had deleted all the files without making backups.",
       "The victim's neck showed livid marks where the assailant had gripped it."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "load-bearing",
+    "word": "load-bearing",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Supporting the weight of a structure, such as a wall or beam, so that removing it could cause collapse; also, critically important to a system's stability."
+    ],
+    "examples": [
+      "The contractor warned us not to knock down that wall because it was holding up the second floor.",
+      "In our team, Priya is the quiet one who keeps every project on track, and things would fall apart without her."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -18767,6 +18888,21 @@
     ],
     "examples": [
       "The comedian's performance filled the room with mirth and applause."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "miscalibrated",
+    "word": "miscalibrated",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Set up or adjusted incorrectly, so that measurements, readings, or judgments are consistently off from what they should be."
+    ],
+    "examples": [
+      "The scale was off by two pounds every time because it had been set up wrongly at the factory.",
+      "Her sense of how long tasks take was so off that she kept promising results days before she could deliver them."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -20172,6 +20308,37 @@
     ],
     "examples": [
       "Installing surge protectors will obviate the risk of electrical damage during storms."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "occlude",
+    "word": "occlude",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "To block or close off an opening, passage, or view so that nothing can get through or be seen."
+    ],
+    "examples": [
+      "A buildup of fatty deposits can occlude the arteries and restrict blood flow to the heart.",
+      "The tall billboard threatened to occlude the mountain view from every window on the north side."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "occlusive",
+    "word": "occlusive",
+    "type": "common",
+    "partOfSpeech": "adj/n",
+    "definitions": [
+      "Tending to block or close off a passage, opening, or surface so that nothing can flow or pass through it.",
+      "A speech sound made by briefly stopping the airflow in the mouth, such as the sounds for p, t, or k."
+    ],
+    "examples": [
+      "The nurse covered the wound with an occlusive dressing to keep moisture in and germs out.",
+      "In phonetics class, we learned that b and d are voiced occlusives because the breath is fully stopped before release."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -28466,6 +28633,21 @@
     ],
     "examples": [
       "The sovereign addressed parliament from her throne during the opening ceremony."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "sovereignty",
+    "word": "sovereignty",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "The full right and power of a nation or group to govern itself without outside control or interference."
+    ],
+    "examples": [
+      "The island's leaders insisted that any trade deal must respect their right to make their own laws, as a matter of national independence and self-rule.",
+      "Many citizens felt that handing border decisions to a foreign body would undermine their country's authority over its own territory."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
