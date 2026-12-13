@@ -512,6 +512,21 @@
     "reviewReason": ""
   },
   {
+    "id": "acerbic",
+    "word": "acerbic",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Sharp and harsh in tone or manner, often in a bitter, cutting way that is meant to wound or criticize."
+    ],
+    "examples": [
+      "The critic's acerbic review left the young playwright stunned and the cast deeply discouraged.",
+      "She answered every question with an acerbic wit that made the interviewer visibly uncomfortable."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "acme",
     "word": "acme",
     "type": "common",
@@ -15844,6 +15859,36 @@
     "reviewReason": ""
   },
   {
+    "id": "infamous",
+    "word": "infamous",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Well known for something bad, such as a crime, a failure, or shameful behavior, and widely disliked or condemned because of it."
+    ],
+    "examples": [
+      "The mayor was infamous for taking bribes, and people still joke about the scandal years later.",
+      "That intersection is infamous among local drivers for its confusing signals and constant accidents."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "infamy",
+    "word": "infamy",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "The state of being widely known for something shameful, wicked, or deeply disgraceful, often because of a terrible deed or reputation."
+    ],
+    "examples": [
+      "The traitor's name lives in infamy, remembered only for the betrayal that cost hundreds of lives.",
+      "After the scandal came to light, the company earned a lasting infamy that no advertising campaign could erase."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "infantile",
     "word": "infantile",
     "type": "common",
@@ -19505,6 +19550,21 @@
     "reviewReason": ""
   },
   {
+    "id": "naysayer",
+    "word": "naysayer",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A person who habitually expresses doubt, objects to ideas, or predicts that plans will fail, often without offering helpful alternatives."
+    ],
+    "examples": [
+      "Despite the constant warnings from every naysayer in town, she opened her bakery and it was packed within a week.",
+      "The manager tuned out the naysayers on the team and pushed ahead with the bold new design."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "na-ve",
     "word": "naïve",
     "type": "common",
@@ -20382,6 +20442,21 @@
     "examples": [
       "The senator faced public odium after news of his dishonest dealings came out.",
       "She bore the odium of her unpopular decision quietly, convinced it had been the right choice."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "odysseus-contract",
+    "word": "Odysseus Contract",
+    "type": "phrase",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A binding agreement made while thinking clearly that limits one's own future choices, protecting against predictable lapses in judgment, especially in mental health care or addiction."
+    ],
+    "examples": [
+      "Before her manic episodes, Lena signed an Odysseus contract telling her doctors to keep her in treatment even if she demanded release.",
+      "He gave his roommate the router password and a firm instruction to ignore his later pleas, a kind of Odysseus contract against late-night gaming."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -27638,6 +27713,36 @@
     ],
     "examples": [
       "The newspaper published a scurrilous attack on the politician's character without any evidence."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "searing",
+    "word": "searing",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Extremely hot or intense, often causing a burning sensation, whether from physical heat or from strong pain or emotion."
+    ],
+    "examples": [
+      "The searing afternoon sun made the pavement too hot to walk on barefoot.",
+      "She felt a searing pain in her shoulder as soon as she lifted the box."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "searingly",
+    "word": "searingly",
+    "type": "common",
+    "partOfSpeech": "adv",
+    "definitions": [
+      "In a way that is intensely hot, burning, or painfully sharp; also, in a way that is fiercely intense or severe, especially in emotion or criticism."
+    ],
+    "examples": [
+      "The desert sun beat down searingly on the empty highway, and the asphalt shimmered in the heat.",
+      "She wrote searingly about her childhood, and readers felt the full force of her anger and grief."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
