@@ -7,7 +7,7 @@
  *   node scripts/add-word.js [--lookup|--add|--update|--del] [word]
  *   node scripts/add-word.js --file FILE      # target JSON (default: public/vocab.json)
  *   node scripts/add-word.js --provider NAME  # anthropic (default) or openai
- *   node scripts/add-word.js --model NAME     # default: claude-sonnet-5.5
+ *   node scripts/add-word.js --model NAME     # default: claude-sonnet-5.6
  *   node scripts/add-word.js --auto-add WORD  # add only if missing, without prompts
  *   node scripts/add-word.js --no-gateway    # do not use the host gateway's key from Keychain
  *   node scripts/add-word.js --choose WORD    # browse model-generated candidates
@@ -26,7 +26,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PROVIDERS = {
   anthropic: {
     key: 'ANTHROPIC_API_KEY',
-    models: { 'claude-sonnet-5.5': 'claude-sonnet-5-5', 'claude-haiku-5.5': 'claude-haiku-5-5' },
+    models: { 'claude-sonnet-5.6': 'claude-sonnet-5-6', 'claude-haiku-5.5': 'claude-haiku-5-5' },
     hostname: 'api.anthropic.com',
     path: '/v1/messages',
   },

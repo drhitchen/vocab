@@ -335,11 +335,11 @@ test('provider and model defaults, inference, and API-name aliases', () => {
   for (const argv of [[], ['--provider', 'anthropic']]) {
     const args = parseArgs(argv);
     assert.equal(args.provider, 'anthropic');
-    assert.equal(args.model, 'claude-sonnet-5.5');
+    assert.equal(args.model, 'claude-sonnet-5.6');
   }
   assert.equal(parseArgs(['--provider', 'openai']).model, 'gpt-6.1-sol');
   for (const [provider, models] of [
-    ['anthropic', ['claude-sonnet-5.5', 'claude-haiku-5.5']],
+    ['anthropic', ['claude-sonnet-5.6', 'claude-haiku-5.5']],
     ['openai', ['gpt-6.1-sol', 'gpt-6-luna']],
   ]) {
     for (const model of models) {
@@ -347,7 +347,7 @@ test('provider and model defaults, inference, and API-name aliases', () => {
       assert.equal(parseArgs(['--provider', provider, '--model', model]).model, model);
     }
   }
-  assert.equal(parseArgs(['--model', 'claude-sonnet-5-5']).model, 'claude-sonnet-5.5');
+  assert.equal(parseArgs(['--model', 'claude-sonnet-5-6']).model, 'claude-sonnet-5.6');
   assert.equal(parseArgs(['--model', 'claude-haiku-5-5']).model, 'claude-haiku-5.5');
   assert.throws(() => parseArgs(['--provider', 'unknown']), /Unknown provider/);
   assert.throws(() => parseArgs(['--provider', 'constructor']), /Unknown provider/);
@@ -537,7 +537,7 @@ test('generation routes every model to the correct API with provider-specific au
     };
     return req;
   });
-  for (const model of ['claude-sonnet-5.5', 'claude-haiku-5.5', 'gpt-6.1-sol', 'gpt-6-luna']) {
+  for (const model of ['claude-sonnet-5.6', 'claude-haiku-5.5', 'gpt-6.1-sol', 'gpt-6-luna']) {
     const args = parseArgs(['--model', model]);
     assert.deepEqual(await generateEntry('ablate', args, 'test-only-key'), expected);
     const { options, body } = received;
@@ -547,7 +547,7 @@ test('generation routes every model to the correct API with provider-specific au
       assert.equal(options.path, '/v1/messages');
       assert.equal(options.headers['x-api-key'], 'test-only-key');
       assert.equal(options.headers.Authorization, undefined);
-      assert.equal(body.model, model.replace('.5', '-5'));
+      assert.equal(body.model, model.replace('.', '-'));
       assert.equal(body.max_tokens, 4096);
       assert.match(body.messages[0].content, /ablate/);
     } else {
@@ -792,7 +792,7 @@ test('CLI handles multiple piped answers, EOF, and lazy API-key checks', (t) => 
   const missingKey = cli(jsonFile, ['--lookup', 'Missing'], 'yes\n');
   assert.equal(missingKey.status, 1);
   assert.match(missingKey.stderr, /ANTHROPIC_API_KEY/);
-  assert.match(missingKey.stdout, /Provider: anthropic \| Model: claude-sonnet-5.5/);
+  assert.match(missingKey.stdout, /Provider: anthropic \| Model: claude-sonnet-5.6/);
   for (const mode of ['--add', '--update']) {
     const openai = cli(jsonFile, [mode, 'Missing', '--provider', 'openai']);
     assert.equal(openai.status, 1);

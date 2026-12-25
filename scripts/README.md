@@ -27,10 +27,10 @@ Checks `public/vocab.json` and uses Anthropic or OpenAI to generate new or updat
 
 | Provider | Models | API key |
 |----------|--------|---------|
-| `anthropic` (default) | `claude-sonnet-5.5` (default), `claude-haiku-5.5` | Host gateway, or `ANTHROPIC_API_KEY` |
+| `anthropic` (default) | `claude-sonnet-5.6` (default), `claude-haiku-5.5` | Host gateway, or `ANTHROPIC_API_KEY` |
 | `openai` | `gpt-6.1-sol` (default), `gpt-6-luna` | `OPENAI_API_KEY` |
 
-Use `--provider` to choose a provider and its default model. Use `--model` alone to infer the provider, or supply both flags with a matching pair. Unsupported providers, models, and mismatched pairs are errors. Anthropic display names use dots; API requests use `claude-sonnet-5-5` and `claude-haiku-5-5`. Those API names are also accepted as model arguments for compatibility.
+Use `--provider` to choose a provider and its default model. Use `--model` alone to infer the provider, or supply both flags with a matching pair. Unsupported providers, models, and mismatched pairs are errors. Anthropic display names use dots; API requests use `claude-sonnet-5-6` and `claude-haiku-5-5`. Those API names are also accepted as model arguments for compatibility.
 
 **Usage:**
 
@@ -74,7 +74,7 @@ node scripts/add-word.js --add ephemeral --model claude-haiku-5.5
 node scripts/add-word.js --add ephemeral --model gpt-6-luna
 
 # Explicit provider and model
-node scripts/add-word.js --update ephemeral --provider anthropic --model claude-sonnet-5.5
+node scripts/add-word.js --update ephemeral --provider anthropic --model claude-sonnet-5.6
 ```
 
 **Flow:**
