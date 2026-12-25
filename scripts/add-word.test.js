@@ -4,10 +4,11 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { EventEmitter } from 'node:events';
+import http from 'node:http';
 import https from 'node:https';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
-import { createKeyProvider, generateEntry, parseApiResponse, parseArgs, runCommand } from './add-word.js';
+import { createKeyProvider, generateEntry, parseApiResponse, parseArgs, runCommand, withGateway } from './add-word.js';
 
 const script = fileURLToPath(new URL('./add-word.js', import.meta.url));
 const entry = (word, overrides = {}) => ({
@@ -105,7 +106,7 @@ function command(jsonFile, mode, word, answers = [], autoAdd = false, options = 
 }
 
 function cli(jsonFile, args, input = '') {
-  return spawnSync(process.execPath, [script, '--file', jsonFile, ...args], {
+  return spawnSync(process.execPath, [script, '--no-gateway', '--file', jsonFile, ...args], {
     encoding: 'utf8',
     input,
     timeout: 5000,
@@ -150,7 +151,7 @@ function terminalCli(jsonFile, args, interaction, mockGeneration = false) {
         return req;
       };
     ` : ''}
-    process.argv = ${JSON.stringify([process.execPath, script, '--file', jsonFile, ...args])};
+    process.argv = ${JSON.stringify([process.execPath, script, '--no-gateway', '--file', jsonFile, ...args])};
     await import(${JSON.stringify(new URL('./add-word.js', import.meta.url).href)});
   `;
   return spawnSync('/usr/bin/expect', ['-c', `
@@ -371,6 +372,49 @@ test('keys come from the selected provider environment or a cached hidden prompt
   assert.deepEqual(calls, ['openai']);
   assert.equal(env.OPENAI_API_KEY, undefined);
   assert.throws(() => createKeyProvider(() => '  ', {})('anthropic'), /No ANTHROPIC_API_KEY/);
+});
+
+test('the gateway key is used only for Anthropic and only without an exported key', () => {
+  const prompt = withGateway((provider) => `prompted-${provider}`, () => 'sk-agwhost-scripts-test');
+  assert.equal(createKeyProvider(prompt, {})('anthropic'), 'sk-agwhost-scripts-test');
+  assert.equal(createKeyProvider(prompt, {})('openai'), 'prompted-openai');
+  assert.equal(createKeyProvider(prompt, { ANTHROPIC_API_KEY: 'direct' })('anthropic'), 'direct');
+  assert.equal(withGateway(() => 'prompted', () => '')('anthropic'), 'prompted');
+  assert.equal(parseArgs(['--no-gateway', 'word']).noGateway, true);
+});
+
+test('a gateway key goes only to the local gateway, as a bearer token', async (t) => {
+  const expected = entry('ablate');
+  let received;
+  let refuse = false;
+  const direct = t.mock.method(https, 'request', () => { throw new Error('a gateway key must not leave this Mac'); });
+  t.mock.method(http, 'request', (options, callback) => {
+    const req = new EventEmitter();
+    req.setTimeout = () => req;
+    req.write = () => {};
+    req.end = () => {
+      if (refuse) {
+        req.emit('error', Object.assign(new Error('connect'), { code: 'ECONNREFUSED' }));
+        return;
+      }
+      received = options;
+      const res = new EventEmitter();
+      res.statusCode = 200;
+      callback(res);
+      res.emit('data', JSON.stringify({ content: [{ type: 'text', text: JSON.stringify(expected) }], stop_reason: 'end_turn' }));
+      res.emit('end');
+    };
+    return req;
+  });
+  const key = 'sk-agwhost-scripts-test';
+  assert.deepEqual(await generateEntry('ablate', parseArgs([]), key), expected);
+  assert.deepEqual([received.hostname, received.port, received.path], ['127.0.0.1', 4300, '/v1/messages']);
+  assert.equal(received.headers.Authorization, `Bearer ${key}`);
+  assert.equal(received.headers['x-api-key'], undefined);
+  refuse = true;
+  await assert.rejects(generateEntry('ablate', parseArgs([]), key), /host gateway is not running/);
+  await assert.rejects(generateEntry('ablate', parseArgs(['--provider', 'openai']), key), /only with provider anthropic/);
+  assert.equal(direct.mock.callCount(), 0);
 });
 
 test('secure prompt ignores blank lines and hides input in a real terminal', {

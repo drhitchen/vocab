@@ -9,12 +9,14 @@
  *   node scripts/add-word.js --provider NAME  # anthropic (default) or openai
  *   node scripts/add-word.js --model NAME     # default: claude-sonnet-5.5
  *   node scripts/add-word.js --auto-add WORD  # add only if missing, without prompts
+ *   node scripts/add-word.js --no-gateway    # do not use the host gateway's key from Keychain
  *   node scripts/add-word.js --choose WORD    # browse model-generated candidates
  *   node scripts/add-word.js --context TEXT --expansion TEXT WORD
  */
 
 import fs from 'fs';
 import path from 'path';
+import http from 'http';
 import https from 'https';
 import readline from 'readline';
 import { spawnSync } from 'child_process';
@@ -35,6 +37,24 @@ const PROVIDERS = {
     path: '/v1/responses',
   },
 };
+
+// The local host gateway holds the Anthropic credential. Its client keys have their own prefix, so one is only ever
+// sent to the gateway, and an Anthropic key is only ever sent to Anthropic.
+const GATEWAY = {
+  prefix: 'sk-agwhost-', hostname: '127.0.0.1', port: 4300, keychainItem: 'agentgateway-host-client-scripts',
+};
+
+function readGatewayKey() {
+  const result = spawnSync('/usr/bin/security', ['find-generic-password', '-s', GATEWAY.keychainItem, '-w'],
+    { encoding: 'utf8' });
+  const key = result.status === 0 ? result.stdout.trim() : '';
+  return key.startsWith(GATEWAY.prefix) ? key : '';
+}
+
+// Used only when the provider's key is not exported.
+export function withGateway(fallback, readKey = readGatewayKey) {
+  return (provider) => (provider === 'anthropic' && readKey()) || fallback(provider);
+}
 
 export function promptApiKey(provider) {
   const variable = PROVIDERS[provider].key;
@@ -342,6 +362,10 @@ export function parseApiResponse(data, provider = 'anthropic') {
 
 export async function generateEntry(word, { provider, model, context, expansion, previousDefinitions }, apiKey) {
   const config = PROVIDERS[provider];
+  const viaGateway = apiKey.startsWith(GATEWAY.prefix);
+  if (viaGateway && provider !== 'anthropic') {
+    throw new Error('The host gateway key works only with provider anthropic here.');
+  }
   const content = `Generate a vocab entry for this word and optional guidance.
 
 Input data: ${JSON.stringify({ word, context, expansion, previousDefinitions })}
@@ -371,15 +395,16 @@ Return a single JSON object with this exact schema:
   });
 
   return new Promise((resolve, reject) => {
-    const req = https.request(
+    const req = (viaGateway ? http : https).request(
       {
-        hostname: config.hostname,
+        hostname: viaGateway ? GATEWAY.hostname : config.hostname,
+        ...(viaGateway ? { port: GATEWAY.port } : {}),
         path: config.path,
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           ...(provider === 'anthropic' ? {
-            'x-api-key': apiKey,
+            ...(viaGateway ? { Authorization: `Bearer ${apiKey}` } : { 'x-api-key': apiKey }),
             'anthropic-version': '2023-06-01',
           } : { Authorization: `Bearer ${apiKey}` }),
           'Content-Length': Buffer.byteLength(body),
@@ -391,7 +416,7 @@ Return a single JSON object with this exact schema:
         res.on('data', (c) => (data += c));
         res.on('end', () => {
           if (res.statusCode !== 200) {
-            reject(new Error(`${provider} API error ${res.statusCode}. Check your API key, model access, and provider status.`));
+            reject(new Error(`${provider} API error ${res.statusCode}${viaGateway ? ' through the host gateway' : ''}. Check your API key, model access, and provider status.`));
             return;
           }
           try {
@@ -403,7 +428,8 @@ Return a single JSON object with this exact schema:
       }
     );
     req.setTimeout(120000, () => req.destroy(new Error(`${provider} API request timed out.`)));
-    req.on('error', reject);
+    req.on('error', (error) => reject(viaGateway && error.code === 'ECONNREFUSED' ?
+      new Error('The host gateway is not running. Start it with gw up.') : error));
     req.write(body);
     req.end();
   });
@@ -585,6 +611,8 @@ export function parseArgs(argv) {
       result.mode = selectedMode;
     } else if (arg === '--auto-add') {
       result.autoAdd = true;
+    } else if (arg === '--no-gateway') {
+      result.noGateway = true;
     } else if (arg === '--choose') {
       result.choose = true;
     } else if (['--file', '--model', '--provider', '--context', '--expansion'].includes(arg)) {
@@ -639,9 +667,11 @@ async function main() {
   const args = parseArgs(process.argv.slice(2));
   const prompt = createPrompt();
   const { ask } = prompt;
-  const getKey = createKeyProvider(args.autoAdd ? (provider) => {
-    throw new Error(`${PROVIDERS[provider].key} must be set in the environment for --auto-add.`);
-  } : promptApiKey);
+  const missingKey = args.autoAdd ? (provider) => {
+    throw new Error(`${PROVIDERS[provider].key} must be set in the environment for --auto-add${
+      provider === 'anthropic' ? ', or the host gateway scripts key must be in Keychain' : ''}.`);
+  } : promptApiKey;
+  const getKey = createKeyProvider(args.noGateway ? missingKey : withGateway(missingKey));
 
   try {
     do {

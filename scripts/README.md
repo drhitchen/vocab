@@ -6,10 +6,10 @@ ES module, requires **Node 18+**. No `npm install` needed, uses only Node built-
 
 ## Setup
 
-Set the API key for the provider you use, or let the tool prompt when generation is needed. Lookups, deletions, and declining prompts do not need a key:
+Anthropic requests go through the local host gateway when `ANTHROPIC_API_KEY` is not set and the gateway's `scripts` client key (`agentgateway-host-client-scripts`) is in Keychain. Start the gateway with `gw up`, or pass `--no-gateway` to skip it. Otherwise, set the API key for the provider you use, or let the tool prompt when generation is needed. Lookups, deletions, and declining prompts do not need a key:
 
 ```bash
-export ANTHROPIC_API_KEY=sk-ant-...
+export ANTHROPIC_API_KEY=sk-ant-...   # not needed with the host gateway
 export OPENAI_API_KEY=sk-...
 ```
 
@@ -27,7 +27,7 @@ Checks `public/vocab.json` and uses Anthropic or OpenAI to generate new or updat
 
 | Provider | Models | API key |
 |----------|--------|---------|
-| `anthropic` (default) | `claude-sonnet-5.5` (default), `claude-haiku-5.5` | `ANTHROPIC_API_KEY` |
+| `anthropic` (default) | `claude-sonnet-5.5` (default), `claude-haiku-5.5` | Host gateway, or `ANTHROPIC_API_KEY` |
 | `openai` | `gpt-6.1-sol` (default), `gpt-6-luna` | `OPENAI_API_KEY` |
 
 Use `--provider` to choose a provider and its default model. Use `--model` alone to infer the provider, or supply both flags with a matching pair. Unsupported providers, models, and mismatched pairs are errors. Anthropic display names use dots; API requests use `claude-sonnet-5-5` and `claude-haiku-5-5`. Those API names are also accepted as model arguments for compatibility.
@@ -39,7 +39,7 @@ Use `--provider` to choose a provider and its default model. Use `--model` alone
 node scripts/add-word.js ephemeral
 node scripts/add-word.js --lookup ephemeral
 
-# Add only if missing, automatically confirm and save (requires an environment API key)
+# Add only if missing, automatically confirm and save (requires the host gateway or an environment API key)
 node scripts/add-word.js --auto-add ephemeral
 node scripts/add-word.js --auto-add ephemeral --provider openai
 
@@ -89,7 +89,7 @@ In a terminal, confirmations require a single **y** or **n** (case-insensitive),
 
 Use one mode flag per command. Unknown options and missing option values are errors. Invalid JSON is reported rather than overwritten.
 
-**Unattended additions:** `--auto-add WORD` skips existing entries (matching case-insensitively by word or ID), generates missing entries, and saves them without any prompts. It requires an explicit word or phrase argument and works only with lookup (the default) or `--add`; combining it with `--update` or `--del` is an error. New entries still undergo validation, slug-collision checks, and atomic saving. The selected provider's API key must already be set in the environment when generation is needed; otherwise, the command fails without prompting or writing. Existing words can be skipped without a key.
+**Unattended additions:** `--auto-add WORD` skips existing entries (matching case-insensitively by word or ID), generates missing entries, and saves them without any prompts. It requires an explicit word or phrase argument and works only with lookup (the default) or `--add`; combining it with `--update` or `--del` is an error. New entries still undergo validation, slug-collision checks, and atomic saving. When generation is needed, the selected provider's API key must already be set in the environment, or, for `anthropic`, the host gateway must be available; otherwise, the command fails without prompting or writing. Existing words can be skipped without a key.
 
 ### Context and candidate selection
 
@@ -162,7 +162,7 @@ After changing the function, reload it with `source ~/.functions` in your curren
 
 `~/bin/add-words.sh` invokes `vocab_lookup --auto-add -- WORD` for each word. It uses `add-words.txt` beside the script first, or its internal `WORDS` array if the file is missing or contains no words. Blank lines and comment lines are ignored; phrases remain intact.
 
-With `ANTHROPIC_API_KEY` exported, run:
+With the host gateway running, or `ANTHROPIC_API_KEY` exported, run:
 
 ```bash
 add-words
