@@ -3345,6 +3345,21 @@
     "reviewReason": ""
   },
   {
+    "id": "bemused",
+    "word": "bemused",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Puzzled, confused, or lost in thought, often with a mildly amused or wondering expression on one's face."
+    ],
+    "examples": [
+      "She watched the street performer juggle fruit and cats, a bemused smile on her face as she tried to work out how he did it.",
+      "The professor was bemused by the students' sudden applause, since he had not said anything remotely funny."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "benchmark",
     "word": "benchmark",
     "type": "common",
@@ -5055,6 +5070,21 @@
     ],
     "examples": [
       "The Senate voted to censure the congressman for his unethical conduct and abuse of office."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "cerebrate",
+    "word": "cerebrate",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "To use the brain to think carefully, reason, or work something out, often in a humorous or slightly formal tone."
+    ],
+    "examples": [
+      "She sat by the window for an hour, cerebrating over how to fix the budget without cutting any jobs.",
+      "I need quiet time to cerebrate before I can answer such a tricky question."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -9050,6 +9080,21 @@
     "reviewReason": ""
   },
   {
+    "id": "discombobulate",
+    "word": "discombobulate",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "To confuse or throw someone off balance, leaving them flustered, bewildered, or unable to think clearly, often in a lighthearted or informal way."
+    ],
+    "examples": [
+      "The sudden change in the meeting schedule completely discombobulated the new intern, who had spent all night preparing.",
+      "Loud music and flashing lights can discombobulate anyone who walks into the room without warning."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "disconsolate",
     "word": "disconsolate",
     "type": "common",
@@ -12513,6 +12558,21 @@
     "reviewReason": ""
   },
   {
+    "id": "fibbertigibbet",
+    "word": "fibbertigibbet",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A flighty, gossipy, or scatterbrained person, often someone who chatters endlessly or cannot be taken seriously. Also used for a mischievous imp or fiend in old folklore."
+    ],
+    "examples": [
+      "Everyone knew not to trust Dale with a secret, since the old fibbertigibbet would spread it around town before lunch.",
+      "My grandmother called me a little fibbertigibbet whenever I skipped from one chatty topic to another without taking a breath."
+    ],
+    "reviewNeeded": true,
+    "reviewReason": "Rare, archaic and dialectal word with variable spellings and meanings; the exact sense and the combined two-meaning definition should be verified."
+  },
+  {
     "id": "fibonacci-number",
     "word": "Fibonacci number",
     "type": "proper",
@@ -13103,6 +13163,21 @@
     ],
     "examples": [
       "The soldiers were granted furlough to visit their families during the holidays."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "furor",
+    "word": "furor",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A burst of public anger, excitement, or outrage, usually caused by something controversial or surprising and involving many people at once."
+    ],
+    "examples": [
+      "The senator's offhand remark caused a furor online, and her office was flooded with calls by noon.",
+      "A furor erupted among fans when the beloved TV show was canceled without warning."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -13756,6 +13831,21 @@
     ],
     "examples": [
       "She grimaced when she tasted the sour milk, immediately spitting it into the sink."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "grok",
+    "word": "grok",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "To understand something thoroughly and intuitively, as if it has become a natural part of your own thinking."
+    ],
+    "examples": [
+      "It took me weeks of working with the codebase before I could really grok how all the pieces fit together.",
+      "She stared at the diagram until she finally grokked why the system kept failing under heavy traffic."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -16368,6 +16458,37 @@
     "examples": [
       "The family chose to inter their loved one in the cemetery overlooking the valley.",
       "International relations involve diplomacy between different nations."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "intermediary",
+    "word": "intermediary",
+    "type": "common",
+    "partOfSpeech": "n/adj",
+    "definitions": [
+      "A person or organization that acts as a go-between, helping two other parties communicate, negotiate, or complete a deal.",
+      "Happening or existing in the middle between two stages, positions, or levels."
+    ],
+    "examples": [
+      "The lawyer served as an intermediary between the two families, passing offers back and forth until they reached a settlement.",
+      "Students who finish the beginner course move on to an intermediary stage before they join the advanced class."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "intermediate",
+    "word": "intermediate",
+    "type": "common",
+    "partOfSpeech": "adj/n",
+    "definitions": [
+      "Located or happening between two stages, levels, or positions, neither the first nor the last, beginner nor expert."
+    ],
+    "examples": [
+      "After two years of lessons, she moved from the beginner class to the intermediate class.",
+      "The hikers stopped at an intermediate camp halfway up the mountain before pushing on to the summit."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -22140,6 +22261,21 @@
     ],
     "examples": [
       "The land was donated to the university in perpetuity, ensuring it would never be sold."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "perseverance",
+    "word": "perseverance",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "The steady determination to keep working toward a goal despite difficulties, setbacks, or slow progress."
+    ],
+    "examples": [
+      "Through years of rejection letters, her perseverance finally paid off when a publisher accepted her novel.",
+      "It took great perseverance for the team to finish the climb after the storm destroyed their first camp."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
@@ -29951,6 +30087,36 @@
     ],
     "examples": [
       "After his father died, his uncle became a surrogate parent to him."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "sus",
+    "word": "sus",
+    "type": "common",
+    "partOfSpeech": "adj",
+    "definitions": [
+      "Slang for seeming suspicious, shady, or untrustworthy, as if someone is hiding something or up to no good."
+    ],
+    "examples": [
+      "He said he was home all night, but his story sounded pretty sus to me.",
+      "That email asking for my password looks really sus, so I'm not clicking the link."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
+    "id": "sussing",
+    "word": "sussing",
+    "type": "common",
+    "partOfSpeech": "v",
+    "definitions": [
+      "Figuring out or understanding something by careful observation or investigation, often to discover what is really going on or what someone is like."
+    ],
+    "examples": [
+      "She spent the first week at the new job sussing out who was in charge of each project.",
+      "He was quietly sussing the room before deciding whether to join the conversation."
     ],
     "reviewNeeded": false,
     "reviewReason": ""
