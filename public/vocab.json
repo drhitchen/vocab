@@ -32101,6 +32101,20 @@
     "reviewReason": ""
   },
   {
+    "id": "velleity",
+    "word": "velleity",
+    "type": "common",
+    "partOfSpeech": "n",
+    "definitions": [
+      "A faint wish or mild inclination that is too weak to make someone actually do anything about it."
+    ],
+    "examples": [
+      "He spoke of learning the piano someday, but it remained a velleity; he never even looked for a teacher."
+    ],
+    "reviewNeeded": false,
+    "reviewReason": ""
+  },
+  {
     "id": "venal",
     "word": "venal",
     "type": "common",
